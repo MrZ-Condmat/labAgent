@@ -1,0 +1,86 @@
+{
+  "namespace_policies": {
+    "episodic": {
+      "allowed_prefixes": [
+        "agents/",
+        "tasks/", 
+        "sessions/",
+        "conversations/"
+      ],
+      "forbidden_prefixes": [
+        "system/",
+        "admin/"
+      ]
+    },
+    "semantic": {
+      "allowed_prefixes": [
+        "papers/",
+        "wiki/",
+        "procedures/",
+        "knowledge/"
+      ]
+    },
+    "procedural": {
+      "allowed_prefixes": [
+        "workflows/",
+        "checkpoints/",
+        "state/"
+      ]
+    },
+    "artifacts": {
+      "allowed_prefixes": [
+        "datasets/",
+        "plots/",
+        "reports/",
+        "experiments/"
+      ]
+    }
+  },
+  
+  "retention_policies": {
+    "episodic_ttl_days": 30,
+    "procedural_ttl_days": 90,
+    "semantic_persistent": true,
+    "artifacts_persistent": true
+  },
+  
+  "layers": {
+    "episodic": {
+      "storage_path": "./lab_agent/memory/episodic",
+      "default_ttl_days": 30,
+      "max_ttl_days": 90,
+      "max_entries": 10000,
+      "cleanup_interval_hours": 24
+    },
+    
+    "semantic": {
+      "storage_path": "./lab_agent/memory/semantic",
+      "vector_enabled": false,
+      "embedding_model": "text-embedding-ada-002",
+      "chunk_size": 1000,
+      "require_citations": true,
+      "citation_format": "apa",
+      "enable_knowledge_graph": false
+    },
+    
+    "procedural": {
+      "storage_path": "./lab_agent/memory/procedural", 
+      "checkpoint_interval_minutes": 5,
+      "max_checkpoints_per_workflow": 50,
+      "enable_pickle_serialization": true,
+      "compression_enabled": false,
+      "completed_workflow_ttl_days": 7,
+      "failed_workflow_ttl_days": 30
+    },
+    
+    "artifacts": {
+      "storage_path": "./lab_agent/memory/artifacts",
+      "hash_algorithm": "sha256",
+      "use_content_addressing": true,
+      "max_file_size_mb": 100,
+      "max_total_size_gb": 10,
+      "enable_compression": false,
+      "enable_deduplication": true
+    }
+  }
+}

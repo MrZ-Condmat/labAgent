@@ -7,12 +7,12 @@ A pragmatic, lab‑ready architecture for a condensed‑matter **experiment** la
 ## 1) System Overview
 
 **Control Plane**
-- **Planner (Main Chatbot):** single entrypoint; converts intents/events into a **Task Graph** (DAG). Owns decomposition, routing, approvals.
+- **Agent Planner:** Simple LLM-powered agent using GPT-4o; converts natural language intents/events into **Task Graph** (DAG). Inherits from BaseAgent for clean interface.
 - **Agent Pods (role‑scoped):**
   - **Workers:** instrument workflows via instrMCP/QCoDeS/RedPitaya/Nikon.
   - **Assistants:** admin ops (receipts, emails, onboarding/offboarding, calendar, travel).
   - **Science Consultants:** literature triage + wiki maintenance with citations.
-  - **Information Center:** rolling briefs; “state of the experiment.”
+  - **Information Center:** rolling briefs; "state of the experiment."
 - **Shared Services:** Event Bus, Memory Layer, Policy/Safety, Observability, Q‑DevBench.
 
 **Data Plane**
@@ -20,11 +20,36 @@ A pragmatic, lab‑ready architecture for a condensed‑matter **experiment** la
 
 ---
 
-## 2) Planner Responsibilities
-- Parse request → **TaskSpec** → expand to **TaskGraph**.
-- For each node: select **Agent Pod** + **Tool Contract** (+ memory namespace) and set **runlevel**: `dry-run` → `sim` → `live`.
-- Enforce gates: safety checks, human approvals, time windows, resource/budget caps.
-- Emit **meeting packets** (daily, weekly, 1‑1) and action registers.
+## 2) Agent Planner Architecture
+
+**Simple LLM-Based Design:**
+- **Agent Class:** Inherits from `BaseAgent` with clean `initialize()`, `process_task()`, `cleanup()` methods
+- **GPT-4o Integration:** Uses LangChain ChatOpenAI for intelligent natural language processing
+- **Task Generation:** Parse request → **TaskSpec** → expand to **TaskGraph** using structured Pydantic output
+- **Parameter Extraction:** Automatically extracts lab parameters (temperatures, voltages, devices, time windows)
+- **Safety Validation:** Built-in safety guards and constraint checking in generated workflows
+- **No Complex Routing:** Simple focused agent without approval gates or complex state management
+
+**Key Files:**
+- `lab_agent/agents/agent_planner.py` - Main agent implementation
+- `lab_agent/planner/task_graph.py` - Simple TaskGraph, TaskSpec, TaskNode classes
+- `lab_agent/config/planner/` - Configuration for prompts, models, and templates
+
+**Usage Example:**
+```python
+from lab_agent.agents.agent_planner import AgentPlanner
+
+planner = AgentPlanner({"config_dir": "./lab_agent/config/planner"})
+await planner.start()
+
+result = await planner.process_task({
+    "type": "create_task_graph",
+    "intent": "Cool device D14 to 20 mK and run gate sweep",
+    "runlevel": "dry-run"
+})
+
+task_graph = result["task_graph"]  # Ready for execution
+```
 
 **TaskSpec (JSON) — minimal**
 ```json

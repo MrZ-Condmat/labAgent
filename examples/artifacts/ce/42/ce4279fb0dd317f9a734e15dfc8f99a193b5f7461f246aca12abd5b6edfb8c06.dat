@@ -1,0 +1,13 @@
+{
+  "experiment": "quantum_dots_synthesis",
+  "date": "2024-01-15",
+  "parameters": {
+    "temperature": "20 mK",
+    "voltage_range": "-100mV to +100mV"
+  },
+  "results": {
+    "yield": 0.85,
+    "quality": "excellent",
+    "notes": "Clear quantum dot formation observed"
+  }
+}

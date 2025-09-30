@@ -1,0 +1,186 @@
+{
+  "entries": [
+    {
+      "entry_id": "TestAgent_9b9dc770",
+      "layer": "artifacts",
+      "namespace": "experiments/exp_001/data",
+      "content_type": "measurement",
+      "data": {
+        "type": "spectra",
+        "filename": "sample_001.csv",
+        "hash": "abc123"
+      },
+      "metadata": {},
+      "created_at": "2025-09-11T19:45:51.000855",
+      "ttl": null,
+      "tags": [
+        "demo",
+        "analytics_test"
+      ],
+      "visibility": "agent",
+      "lineage": {}
+    },
+    {
+      "entry_id": "artifact_ce4279fb0dd317f9",
+      "layer": "artifacts",
+      "namespace": "artifacts/files/ce42",
+      "content_type": "file_artifact",
+      "data": {
+        "original_path": "test_artifacts/experiment_001.json",
+        "storage_path": "artifacts/ce/42/ce4279fb0dd317f9a734e15dfc8f99a193b5f7461f246aca12abd5b6edfb8c06.dat",
+        "metadata": {
+          "file_hash": "ce4279fb0dd317f9a734e15dfc8f99a193b5f7461f246aca12abd5b6edfb8c06",
+          "file_size": 278,
+          "mime_type": "application/json",
+          "created_at": "2025-09-11T19:46:00.335987",
+          "processed_at": "2025-09-11T19:46:00.338613",
+          "processing_stages": [
+            "ingestion"
+          ],
+          "content_summary": null,
+          "extracted_entities": null,
+          "quality_score": null,
+          "tags": [
+            "ingested"
+          ]
+        },
+        "content_preview": "{\n  \"experiment\": \"quantum_dots_synthesis\",\n  \"date\": \"2024-01-15\",\n  \"parameters\": {\n    \"temperature\": \"20 mK\",\n    \"voltage_range\": \"-100mV to +100mV\"\n  },\n  \"results\": {\n    \"yield\": 0.85,\n    \"quality\": \"excellent\",\n    \"notes\": \"Clear quantum dot formation observed\"\n  }\n}"
+      },
+      "metadata": {
+        "file_hash": "ce4279fb0dd317f9a734e15dfc8f99a193b5f7461f246aca12abd5b6edfb8c06",
+        "file_size": 278,
+        "mime_type": "application/json",
+        "created_at": "2025-09-11T19:46:00.335987",
+        "processed_at": "2025-09-11T19:46:00.338613",
+        "processing_stages": [
+          "ingestion"
+        ],
+        "content_summary": null,
+        "extracted_entities": null,
+        "quality_score": null,
+        "tags": [
+          "ingested"
+        ]
+      },
+      "created_at": "2025-09-11T19:46:00.338800",
+      "ttl": null,
+      "tags": [
+        "artifact",
+        "file",
+        "ingested"
+      ],
+      "visibility": "lab",
+      "lineage": {}
+    },
+    {
+      "entry_id": "artifact_c37767805eb10305",
+      "layer": "artifacts",
+      "namespace": "artifacts/files/c377",
+      "content_type": "file_artifact",
+      "data": {
+        "original_path": "test_artifacts/lab_report_001.txt",
+        "storage_path": "artifacts/c3/77/c37767805eb10305c5a2f7ba0567da90282fa72caf70d556991d2cbd3e4a4c90.dat",
+        "metadata": {
+          "file_hash": "c37767805eb10305c5a2f7ba0567da90282fa72caf70d556991d2cbd3e4a4c90",
+          "file_size": 632,
+          "mime_type": "text/plain",
+          "created_at": "2025-09-11T19:46:00.336061",
+          "processed_at": "2025-09-11T19:46:04.207631",
+          "processing_stages": [
+            "ingestion"
+          ],
+          "content_summary": null,
+          "extracted_entities": null,
+          "quality_score": null,
+          "tags": [
+            "ingested"
+          ]
+        },
+        "content_preview": "\n    Lab Report: Quantum Dot Synthesis\n\n    Objective: Synthesize high-quality quantum dots for quantum computing applications.\n    \n    Method:\n    1. Prepare substrate at 20 mK\n    2. Apply gate voltage sweep from -100mV to +100mV\n    3. Monitor conductance and current flow\n    4. Record microscope images\n    \n    Results:\n    - Successfully synthesized 15 quantum dots\n    - Average diameter: 50nm \u00b1 5nm\n    - Quality assessment: Excellent uniformity\n    - Conductance: 2.3e-5 S\n    \n    Conclu"
+      },
+      "metadata": {
+        "file_hash": "c37767805eb10305c5a2f7ba0567da90282fa72caf70d556991d2cbd3e4a4c90",
+        "file_size": 632,
+        "mime_type": "text/plain",
+        "created_at": "2025-09-11T19:46:00.336061",
+        "processed_at": "2025-09-11T19:46:04.207631",
+        "processing_stages": [
+          "ingestion"
+        ],
+        "content_summary": null,
+        "extracted_entities": null,
+        "quality_score": null,
+        "tags": [
+          "ingested"
+        ]
+      },
+      "created_at": "2025-09-11T19:46:04.207813",
+      "ttl": null,
+      "tags": [
+        "artifact",
+        "file",
+        "ingested"
+      ],
+      "visibility": "lab",
+      "lineage": {}
+    },
+    {
+      "entry_id": "artifact_dade68bfdfad27e0",
+      "layer": "artifacts",
+      "namespace": "artifacts/files/dade",
+      "content_type": "file_artifact",
+      "data": {
+        "original_path": "test_artifacts/instrument_config.json",
+        "storage_path": "artifacts/da/de/dade68bfdfad27e013d540d37b9d7f783484574599e00862379a88a816ba1062.dat",
+        "metadata": {
+          "file_hash": "dade68bfdfad27e013d540d37b9d7f783484574599e00862379a88a816ba1062",
+          "file_size": 313,
+          "mime_type": "application/json",
+          "created_at": "2025-09-11T19:46:00.336134",
+          "processed_at": "2025-09-11T19:46:07.626929",
+          "processing_stages": [
+            "ingestion"
+          ],
+          "content_summary": null,
+          "extracted_entities": null,
+          "quality_score": null,
+          "tags": [
+            "ingested"
+          ]
+        },
+        "content_preview": "{\n  \"instrument_settings\": {\n    \"microscope\": {\n      \"objective\": \"100x\",\n      \"illumination\": \"LED_white\",\n      \"exposure_ms\": 500\n    },\n    \"voltage_source\": {\n      \"range\": \"\\u00b1200mV\",\n      \"compliance\": \"1mA\"\n    }\n  },\n  \"safety_limits\": {\n    \"max_voltage\": \"200mV\",\n    \"max_current\": \"1mA\"\n  }\n}"
+      },
+      "metadata": {
+        "file_hash": "dade68bfdfad27e013d540d37b9d7f783484574599e00862379a88a816ba1062",
+        "file_size": 313,
+        "mime_type": "application/json",
+        "created_at": "2025-09-11T19:46:00.336134",
+        "processed_at": "2025-09-11T19:46:07.626929",
+        "processing_stages": [
+          "ingestion"
+        ],
+        "content_summary": null,
+        "extracted_entities": null,
+        "quality_score": null,
+        "tags": [
+          "ingested"
+        ]
+      },
+      "created_at": "2025-09-11T19:46:07.627127",
+      "ttl": null,
+      "tags": [
+        "artifact",
+        "file",
+        "ingested"
+      ],
+      "visibility": "lab",
+      "lineage": {}
+    }
+  ],
+  "content_hash_index": {},
+  "storage_stats": {
+    "total_artifacts": 4,
+    "total_size_bytes": 1223,
+    "last_updated": "2025-09-11T19:46:07.627198"
+  }
+}

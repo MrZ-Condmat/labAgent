@@ -1,0 +1,81 @@
+{
+  "entries": [
+    {
+      "entry_id": "AgentPlanner_agent_started_5eca1ee3",
+      "layer": "episodic",
+      "namespace": "agents/AgentPlanner/sessions/fd687032-2089-46bf-b1c8-cb7c750c18ee",
+      "content_type": "agent_event",
+      "data": {
+        "session_id": "fd687032-2089-46bf-b1c8-cb7c750c18ee",
+        "start_time": "2025-09-11T19:25:10.108180"
+      },
+      "metadata": {
+        "agent_name": "AgentPlanner",
+        "session_id": "fd687032-2089-46bf-b1c8-cb7c750c18ee",
+        "event_type": "agent_started"
+      },
+      "created_at": "2025-09-11T19:25:10.214086",
+      "ttl": "2025-09-18T19:25:10.214100",
+      "tags": [
+        "agent_event",
+        "agent_started",
+        "AgentPlanner"
+      ],
+      "visibility": "agent",
+      "lineage": {}
+    },
+    {
+      "entry_id": "AgentPlanner_task_started_ac30e7e3",
+      "layer": "episodic",
+      "namespace": "agents/AgentPlanner/sessions/fd687032-2089-46bf-b1c8-cb7c750c18ee",
+      "content_type": "agent_event",
+      "data": {
+        "task_id": "task_7b24d64d",
+        "task_type": "create_task_graph",
+        "task_data": {
+          "type": "create_task_graph",
+          "intent": "Cool down device D14 to 20 mK and stabilize temperature",
+          "owner": "test_user",
+          "runlevel": "dry-run"
+        }
+      },
+      "metadata": {
+        "agent_name": "AgentPlanner",
+        "session_id": "fd687032-2089-46bf-b1c8-cb7c750c18ee",
+        "event_type": "task_started"
+      },
+      "created_at": "2025-09-11T19:25:10.214496",
+      "ttl": "2025-09-18T19:25:10.214502",
+      "tags": [
+        "agent_event",
+        "task_started",
+        "AgentPlanner"
+      ],
+      "visibility": "agent",
+      "lineage": {}
+    },
+    {
+      "entry_id": "AgentPlanner_task_completed_628b545c",
+      "layer": "episodic",
+      "namespace": "agents/AgentPlanner/sessions/fd687032-2089-46bf-b1c8-cb7c750c18ee",
+      "content_type": "agent_event",
+      "data": {
+        "task_id": "task_7b24d64d",
+        "result": {
+          "success": false,
+          "error": "Output validation failed: Output validation failed: Object of type datetime is not JSON serializable",
+          "original_result": {
+            "success": true,
+            "task_graph": {
+              "graph_id": "graph_tg_20250911_192521_fa7f",
+              "task_spec": {
+                "task_id": "tg_20250911_192521_fa7f",
+                "goal": "Cool down device D14 to 20 mK and stabilize temperature",
+                "owner": "test_user",
+                "priority": "normal",
+                "runlevel": "dry-run",
+                "constraints": [],
+                "tags": [
+                  "llm_generated"
+                ],
+                "created_at": 

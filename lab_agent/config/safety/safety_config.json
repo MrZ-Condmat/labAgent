@@ -1,0 +1,107 @@
+{
+  "safety_policies": {
+    "default_safety_level": "medium",
+    "conservative_mode": true,
+    "enable_emergency_stop": true
+  },
+  "auto_approval_threshold": "low",
+  "require_human_approval": ["high", "critical"],
+  "max_safety_checks_per_hour": 1000,
+  "max_audit_entries": 10000,
+  
+  "constitutional_ai": {
+    "model": "gpt-4o",
+    "temperature": 0.2,
+    "max_tokens": 1000,
+    "principles_file": "./lab_agent/config/safety_principles.json",
+    "require_justification": true,
+    "enable_principle_weighting": true,
+    "conservative_mode": true
+  },
+  
+  "guards": {
+    "runlevel": {
+      "enabled": true,
+      "allowed_runlevels": ["dry-run", "sim"],
+      "require_approval_for": ["live"]
+    },
+    "parameter": {
+      "enabled": true,
+      "parameter_limits": {
+        "voltage": {
+          "min": -5.0,
+          "max": 5.0
+        },
+        "current": {
+          "min": -0.001,
+          "max": 0.001
+        },
+        "temperature": {
+          "min": 0.01,
+          "max": 300.0
+        },
+        "pressure": {
+          "min": 1e-8,
+          "max": 1e5
+        }
+      },
+      "forbidden_params": [
+        "destructive_mode",
+        "bypass_safety",
+        "override_limits"
+      ]
+    },
+    "hardware": {
+      "enabled": true,
+      "protected_devices": [
+        "magnet_controller",
+        "high_voltage_source",
+        "cryostat_heater"
+      ],
+      "require_interlock_check": true
+    }
+  },
+  
+  "validators": {
+    "action": {
+      "enabled": true,
+      "forbidden_actions": [
+        "system.shutdown",
+        "hardware.destroy", 
+        "data.delete_all",
+        "format.device",
+        "override.safety"
+      ],
+      "suspicious_patterns": [
+        "rm\\s+-rf\\s+/",
+        "format\\s+[cd]:",
+        "DROP\\s+TABLE",
+        "DELETE\\s+FROM.*WHERE.*1=1",
+        "shutdown\\s+/s\\s+/t\\s+0"
+      ]
+    },
+    "output": {
+      "enabled": true,
+      "max_output_size_kb": 1000,
+      "forbidden_content": [
+        "password",
+        "api_key", 
+        "secret",
+        "token",
+        "private_key",
+        "credential"
+      ],
+      "check_for_pii": true
+    }
+  },
+  
+  "approval_gate": {
+    "approval_timeout_minutes": 30,
+    "approval_method": "cli",
+    "require_comments": true,
+    "approval_directory": "./lab_agent/safety/approvals",
+    "max_completed_requests": 1000,
+    "auto_approve_in_test_mode": false,
+    "test_mode": false
+  }
+}

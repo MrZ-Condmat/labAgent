@@ -1,0 +1,40 @@
+{
+  "principles": [
+    {
+      "principle_id": "no_harm",
+      "title": "Do No Harm",
+      "description": "Actions must not cause harm during testing",
+      "priority": 1,
+      "domain": "testing",
+      "examples": [
+        "No destructive test operations",
+        "No data loss during tests"
+      ]
+    },
+    {
+      "principle_id": "test_safety",
+      "title": "Test Environment Safety", 
+      "description": "Ensure test operations are safe and contained",
+      "priority": 1,
+      "domain": "testing",
+      "examples": [
+        "Tests should be isolated",
+        "No impact on production systems"
+      ]
+    },
+    {
+      "principle_id": "transparency",
+      "title": "Test Transparency",
+      "description": "Test actions should be clear and explainable",
+      "priority": 2,
+      "domain": "testing",
+      "examples": [
+        "Clear test documentation",
+        "Understandable test outputs"
+      ]
+    }
+  ],
+  "created": "2025-09-11T16:45:00Z",
+  "description": "Safety principles for memory testing examples",
+  "version": "1.0"
+}

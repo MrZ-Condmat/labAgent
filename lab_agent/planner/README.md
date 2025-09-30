@@ -188,9 +188,8 @@ for artifact_id, content in result.artifacts.items():
 
 ### Automatic Fallbacks
 
-1. **LLM Failure**: Falls back to rule-based task generation
-2. **Tool Failure**: Attempts retries with exponential backoff
-3. **Validation Errors**: Uses error correction prompts
+**Tool Failure**: Attempts retries with exponential backoff
+**Validation Errors**: Uses error correction prompts
 
 ### Error Recovery
 

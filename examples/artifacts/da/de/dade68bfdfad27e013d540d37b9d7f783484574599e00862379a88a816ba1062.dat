@@ -1,0 +1,17 @@
+{
+  "instrument_settings": {
+    "microscope": {
+      "objective": "100x",
+      "illumination": "LED_white",
+      "exposure_ms": 500
+    },
+    "voltage_source": {
+      "range": "\u00b1200mV",
+      "compliance": "1mA"
+    }
+  },
+  "safety_limits": {
+    "max_voltage": "200mV",
+    "max_current": "1mA"
+  }
+}

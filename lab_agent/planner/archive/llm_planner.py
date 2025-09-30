@@ -1,7 +1,7 @@
 """
 LangChain-based LLM integration for intelligent task planning
 
-This module replaces rule-based task decomposition with GPT-4o using
+LLM-based task decomposition with GPT-4o using
 LangChain's structured output capabilities for robust planning.
 """
 

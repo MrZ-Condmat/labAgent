@@ -1,0 +1,21 @@
+
+    Lab Report: Quantum Dot Synthesis
+
+    Objective: Synthesize high-quality quantum dots for quantum computing applications.
+    
+    Method:
+    1. Prepare substrate at 20 mK
+    2. Apply gate voltage sweep from -100mV to +100mV
+    3. Monitor conductance and current flow
+    4. Record microscope images
+    
+    Results:
+    - Successfully synthesized 15 quantum dots
+    - Average diameter: 50nm ± 5nm
+    - Quality assessment: Excellent uniformity
+    - Conductance: 2.3e-5 S
+    
+    Conclusion:
+    The synthesis process yielded high-quality quantum dots suitable for 
+    quantum information processing experiments.
+    

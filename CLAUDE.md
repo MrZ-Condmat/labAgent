@@ -5,9 +5,9 @@ Multi-agent system for laboratory automation and research based on **labAgent Fr
 
 ## Framework Architecture (v1)
 
-### Control Plane (LangGraph Implementation)
-- **LangGraph Planner:** ✅ **IMPLEMENTED** - Single entrypoint using LangGraph that converts intents/events into Task Graphs (DAG). Owns decomposition, routing, and approvals.
-- **Agent Pods (LangGraph Nodes):** ✅ **IMPLEMENTED**
+### Control Plane (Simple Agent Implementation)
+- **Agent Planner:** ✅ **IMPLEMENTED** - Simple LLM-powered agent using GPT-4o that converts natural language intents/events into Task Graphs (DAG). Inherits from BaseAgent for clean interface.
+- **Agent Pods (role-scoped):**
   - **Workers:** Instrument workflows via instrMCP/QCoDeS/RedPitaya/Nikon
   - **Assistants:** Admin ops (receipts, emails, onboarding/offboarding, calendar, travel)
   - **Science Consultants:** Literature triage + wiki maintenance with citations
@@ -33,8 +33,8 @@ Structured logs, datasets, plots, reports, and wiki diffs flow through a content
 - **Model Playground** - Multi-model testing with MCP tool integration
 - **FastMCP Integration** - HTTP client with ephemeral connections
 - **Custom Server Persistence** - Automatic saving to config files
-- **LangGraph Planner** - Complete task orchestration system with agent pods
-- **LangChain/LangGraph Integration** - Advanced workflow management
+- **Agent Planner** - Simple LLM-powered agent for task graph generation using GPT-4o
+- **LangChain Integration** - Clean ChatOpenAI integration with structured output parsing
 
 🚧 **IN PROGRESS** 
 - Framework v1 implementation roadmap (M0-M4)
@@ -44,17 +44,15 @@ Structured logs, datasets, plots, reports, and wiki diffs flow through a content
 
 ### **Framework v1 Rollout (M0→M4)**
 
-#### **M0 — Baseline Wiring** ✅ **COMPLETED**
-- [x] **LangGraph Planner**: Complete task decomposition and routing using LangGraph workflows
-- [x] **Worker Nodes**: Instrument simulation and real hardware control through MCP
-- [x] **Assistant Nodes**: Admin operations (receipts, emails, forms)
-- [x] **Consultant Nodes**: ArXiv integration and knowledge management
-- [x] **Info Center Nodes**: Brief generation and status reporting
-- [x] **Episodic memory**: Task state management and execution logging
-- [x] **Agent State System**: Complete state management with TypedDict
-- [x] **Conditional Routing**: Smart routing between agent pods based on conditions
-- [x] **MCP Integration**: Seamless integration with existing MCP server infrastructure
-- [x] **Error Handling**: Comprehensive error handling with retries and escalation
+#### **M0 — Baseline Wiring** ✅ **COMPLETED** (Simplified Agent Design)
+- [x] **Agent Planner**: Simple LLM-powered agent using GPT-4o for natural language to task graph conversion
+- [x] **Task Graph Classes**: Clean TaskGraph, TaskSpec, TaskNode classes without complex state management
+- [x] **Parameter Extraction**: Automatic extraction of lab parameters (temperatures, voltages, devices)
+- [x] **Safety Validation**: Built-in safety guards and constraint checking
+- [x] **Configuration System**: Simplified JSON-based config for prompts, models, and templates
+- [x] **MCP Integration**: Ready for integration with existing MCP server infrastructure
+- [x] **Demo Implementation**: Working examples with multiple test cases
+- [x] **BaseAgent Inheritance**: Clean agent interface following established patterns
 
 #### **M1 — Safety & Live Operations**
 - [ ] **Interlocks + runlevels**: dry-run → sim → live progression
@@ -94,6 +92,48 @@ Structured logs, datasets, plots, reports, and wiki diffs flow through a content
 - `lab_agent/config/promptArxivRecommender.txt` - GPT scoring prompts
 - `lab_agent/config/arXivChatPrompt.txt` - Chat system prompts
 - `lab_agent/config/models.json` - Model configuration (GPT-4o)
+
+### **New Agent Planner Architecture** ✅ **COMPLETED** - 2025-01-11
+
+**Simple LLM-Based Design:**
+- **`lab_agent/agents/agent_planner.py`**: Main agent inheriting from BaseAgent
+- **`lab_agent/planner/task_graph.py`**: Simple TaskGraph, TaskSpec, TaskNode classes
+- **`lab_agent/config/planner/`**: Configuration for prompts, models, and templates
+- **`examples/simple_planner_demo.py`**: Working demonstration script
+
+**Key Features:**
+- **GPT-4o Integration**: Uses LangChain ChatOpenAI for intelligent natural language processing
+- **Parameter Extraction**: Automatically extracts lab parameters (temperatures, voltages, devices, time windows)
+- **Task Graph Generation**: Converts user intents into executable DAGs with proper agent assignments
+- **Safety Guards**: Built-in safety validation and constraint checking
+- **Structured Output**: Pydantic models ensure type safety and validation
+- **Simple Interface**: Clean async methods (initialize, process_task, cleanup)
+- **No Complexity**: Eliminated LangGraph routing, approval gates, complex state management
+
+**Demo Results:**
+```
+✅ Complex measurement workflow → 4 nodes, 2-hour duration
+✅ Literature research → 2 nodes, 5-minute duration  
+✅ Administrative workflow → 3 nodes, 5-minute duration
+✅ Imaging task → 1 node, 5-minute duration
+✅ Parameter extraction: 20 mK, ±100 mV range, device D14
+```
+
+**Usage:**
+```python
+from lab_agent.agents.agent_planner import AgentPlanner
+
+planner = AgentPlanner({"config_dir": "./lab_agent/config/planner"})
+await planner.start()
+
+result = await planner.process_task({
+    "type": "create_task_graph",
+    "intent": "Cool device D14 to 20 mK and run gate sweep",
+    "runlevel": "dry-run"
+})
+
+task_graph = result["task_graph"]  # Ready for execution
+```
 
 **Features:**
 - **ArXiv Daily Scraper**: Scrapes https://arxiv.org/list/cond-mat/new for new papers

@@ -1,35 +1,17 @@
 """
-LangGraph-based planner for labAgent Framework v1
+Simple task planner for labAgent Framework
 
-This module implements the main orchestration system using LangGraph for:
-- Task decomposition and routing  
-- Agent pod coordination
-- Workflow state management
-- Error handling and retries
+This module provides simple task graph classes and integrates with the
+AgentPlanner for LLM-based task decomposition.
 """
 
-from .task_graph_planner import TaskGraphPlanner
-from .agent_state import AgentState, TaskSpec, TaskNode
-from .routing import ConditionalRouter
-from .nodes import (
-    IntakeNode,
-    PrecheckNode, 
-    WorkerNode,
-    AssistantNode,
-    ConsultantNode,
-    InfoCenterNode
-)
+from .task_graph import TaskGraph, TaskSpec, TaskNode, RunLevel, Priority, TaskStatus
 
 __all__ = [
-    "TaskGraphPlanner",
-    "AgentState", 
-    "TaskSpec",
+    "TaskGraph",
+    "TaskSpec", 
     "TaskNode",
-    "ConditionalRouter",
-    "IntakeNode",
-    "PrecheckNode",
-    "WorkerNode", 
-    "AssistantNode",
-    "ConsultantNode",
-    "InfoCenterNode"
+    "RunLevel",
+    "Priority",
+    "TaskStatus"
 ]

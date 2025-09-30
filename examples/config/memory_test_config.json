@@ -1,0 +1,136 @@
+{
+  "memory_enabled": true,
+  "safety_enabled": true,
+  
+  "memory": {
+    "namespace_policies": {
+      "episodic": {
+        "allowed_prefixes": [
+          "agents/",
+          "tasks/", 
+          "sessions/",
+          "conversations/",
+          "tests/"
+        ]
+      },
+      "semantic": {
+        "allowed_prefixes": [
+          "papers/",
+          "knowledge/",
+          "tests/"
+        ]
+      },
+      "procedural": {
+        "allowed_prefixes": [
+          "workflows/",
+          "tests/"
+        ]
+      },
+      "artifacts": {
+        "allowed_prefixes": [
+          "experiments/",
+          "tests/"
+        ]
+      }
+    },
+    
+    "retention_policies": {
+      "episodic_ttl_days": 7,
+      "procedural_ttl_days": 30,
+      "semantic_persistent": true,
+      "artifacts_persistent": true
+    },
+    
+    "layers": {
+      "episodic": {
+        "storage_path": "./examples/data/memory/episodic",
+        "default_ttl_days": 7,
+        "max_ttl_days": 30,
+        "max_entries": 1000,
+        "cleanup_interval_hours": 1
+      },
+      
+      "semantic": {
+        "storage_path": "./examples/data/memory/semantic",
+        "vector_enabled": false,
+        "require_citations": false,
+        "citation_format": "apa"
+      },
+      
+      "procedural": {
+        "storage_path": "./examples/data/memory/procedural", 
+        "checkpoint_interval_minutes": 1,
+        "max_checkpoints_per_workflow": 10,
+        "enable_pickle_serialization": true,
+        "completed_workflow_ttl_days": 1,
+        "failed_workflow_ttl_days": 7
+      },
+      
+      "artifacts": {
+        "storage_path": "./examples/data/memory/artifacts",
+        "hash_algorithm": "sha256",
+        "use_content_addressing": true,
+        "max_file_size_mb": 10,
+        "max_total_size_gb": 1,
+        "enable_deduplication": true
+      }
+    }
+  },
+  
+  "safety": {
+    "safety_policies": {
+      "default_safety_level": "low",
+      "conservative_mode": false
+    },
+    "auto_approval_threshold": "medium",
+    "require_human_approval": ["critical"],
+    "max_safety_checks_per_hour": 100,
+    
+    "constitutional_ai": {
+      "model": "gpt-4o",
+      "temperature": 0.2,
+      "max_tokens": 500,
+      "principles_file": "./examples/config/test_safety_principles.json",
+      "conservative_mode": false
+    },
+    
+    "guards": {
+      "runlevel": {
+        "enabled": true,
+        "allowed_runlevels": ["dry-run", "sim", "test"],
+        "require_approval_for": []
+      },
+      "parameter": {
+        "enabled": true,
+        "parameter_limits": {},
+        "forbidden_params": []
+      },
+      "hardware": {
+        "enabled": false,
+        "protected_devices": []
+      }
+    },
+    
+    "validators": {
+      "action": {
+        "enabled": true,
+        "forbidden_actions": [],
+        "suspicious_patterns": []
+      },
+      "output": {
+        "enabled": true,
+        "max_output_size_kb": 100,
+        "forbidden_content": [],
+        "check_for_pii": false
+      }
+    },
+    
+    "approval_gate": {
+      "approval_timeout_minutes": 5,
+      "approval_method": "cli",
+      "require_comments": false,
+      "auto_approve_in_test_mode": true,
+      "test_mode": true
+    }
+  }
+}

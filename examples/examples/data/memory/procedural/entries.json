@@ -1,0 +1,141 @@
+{
+  "entries": [
+    {
+      "entry_id": "TestAgent_7b46f4e1",
+      "layer": "procedural",
+      "namespace": "workflows/sample_analysis",
+      "content_type": "checkpoint",
+      "data": {
+        "step": "preparation",
+        "progress": 0.3,
+        "state": {
+          "sample_id": "S001"
+        }
+      },
+      "metadata": {},
+      "created_at": "2025-09-11T19:45:51.000597",
+      "ttl": null,
+      "tags": [
+        "demo",
+        "analytics_test"
+      ],
+      "visibility": "agent",
+      "lineage": {}
+    },
+    {
+      "entry_id": "pipeline_state_pipeline_d043cc2d",
+      "layer": "procedural",
+      "namespace": "processing/pipelines/pipeline_d043cc2d",
+      "content_type": "pipeline_state",
+      "data": {
+        "pipeline_id": "pipeline_d043cc2d",
+        "file_path": "test_artifacts/experiment_001.json",
+        "stages_completed": [
+          "ingestion",
+          "content_extraction",
+          "ai_analysis",
+          "knowledge_integration",
+          "indexing"
+        ],
+        "current_stage": null,
+        "started_at": "2025-09-11T19:46:00.336174",
+        "metadata": {},
+        "completed_at": "2025-09-11T19:46:04.207152",
+        "status": "completed"
+      },
+      "metadata": {
+        "pipeline_id": "pipeline_d043cc2d",
+        "last_updated": "2025-09-11T19:46:04.207154"
+      },
+      "created_at": "2025-09-11T19:46:04.207157",
+      "ttl": null,
+      "tags": [
+        "pipeline",
+        "processing",
+        "completed"
+      ],
+      "visibility": "system",
+      "lineage": {}
+    },
+    {
+      "entry_id": "pipeline_state_pipeline_331bf53f",
+      "layer": "procedural",
+      "namespace": "processing/pipelines/pipeline_331bf53f",
+      "content_type": "pipeline_state",
+      "data": {
+        "pipeline_id": "pipeline_331bf53f",
+        "file_path": "test_artifacts/lab_report_001.txt",
+        "stages_completed": [
+          "ingestion",
+          "content_extraction",
+          "ai_analysis",
+          "knowledge_integration",
+          "indexing"
+        ],
+        "current_stage": null,
+        "started_at": "2025-09-11T19:46:04.207320",
+        "metadata": {},
+        "completed_at": "2025-09-11T19:46:07.626369",
+        "status": "completed"
+      },
+      "metadata": {
+        "pipeline_id": "pipeline_331bf53f",
+        "last_updated": "2025-09-11T19:46:07.626371"
+      },
+      "created_at": "2025-09-11T19:46:07.626375",
+      "ttl": null,
+      "tags": [
+        "pipeline",
+        "processing",
+        "completed"
+      ],
+      "visibility": "system",
+      "lineage": {}
+    },
+    {
+      "entry_id": "pipeline_state_pipeline_e9641763",
+      "layer": "procedural",
+      "namespace": "processing/pipelines/pipeline_e9641763",
+      "content_type": "pipeline_state",
+      "data": {
+        "pipeline_id": "pipeline_e9641763",
+        "file_path": "test_artifacts/instrument_config.json",
+        "stages_completed": [
+          "ingestion",
+          "content_extraction",
+          "ai_analysis",
+          "knowledge_integration",
+          "indexing"
+        ],
+        "current_stage": null,
+        "started_at": "2025-09-11T19:46:07.626561",
+        "metadata": {},
+        "completed_at": "2025-09-11T19:46:10.784659",
+        "status": "completed"
+      },
+      "metadata": {
+        "pipeline_id": "pipeline_e9641763",
+        "last_updated": "2025-09-11T19:46:10.784661"
+      },
+      "created_at": "2025-09-11T19:46:10.784666",
+      "ttl": null,
+      "tags": [
+        "pipeline",
+        "processing",
+        "completed"
+      ],
+      "visibility": "system",
+      "lineage": {}
+    }
+  ],
+  "workflow_index": {},
+  "status_index": {
+    "pending": [],
+    "running": [],
+    "paused": [],
+    "completed": [],
+    "failed": [],
+    "cancelled": []
+  },
+  "last_updated": "2025-09-11T19:46:10.784738"
+}
