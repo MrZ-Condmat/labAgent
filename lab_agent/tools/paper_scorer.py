@@ -58,11 +58,11 @@ class PaperScorer:
             return self._default_prompt()
     
     def _default_prompt(self) -> str:
-        return """Rate this arXiv paper from 1-3 based on relevance to 2D materials research:
-        3 = High relevance (2D materials, graphene, TMDs, quantum devices)
-        2 = Medium relevance (related condensed matter physics)
-        1 = Low relevance (general interest only)
-        
+        return """Rate this arXiv paper from 1-3 based on relevance to a condensed matter physics laboratory focused on cuprate superconductors, nickelate superconductors, strongly correlated electron systems, STM/STS, STEM/EELS, electron ptychography, graphene-based correlated systems, and quantum anomalous Hall physics.
+        3 = High relevance: directly related to cuprate superconductors, nickelate superconductors, strongly correlated superconductivity, STM/STS of quantum materials, STEM/EELS or electron ptychography of quantum materials, graphene-based correlated phases, or quantum anomalous Hall physics.
+        2 = Medium relevance: related to condensed matter physics, materials science, quantum transport, topological materials, 2D superconductivity, or experimental/theoretical methods that may inform the lab's research.
+        1 = Low relevance: general scientific interest only, or not directly related to the lab's research directions.
+
         Respond with: Score: X, Reason: [brief explanation]
         
         {PAPER_INFO}"""
@@ -111,7 +111,7 @@ Subjects: {paper.get('subjects', 'N/A')}
                 # Use GPT-5-mini responses API
                 print(f"[DEBUG] Making GPT-5-mini API call...")
                 messages = [
-                    {"role": "system", "content": "You are an expert research paper evaluator for a 2D materials physics laboratory."},
+                    {"role": "system", "content": "You are an expert research paper evaluator for a condensed matter physics laboratory focused on cuprate superconductors, nickelate superconductors, strongly correlated electron systems, STM/STS, STEM/EELS, electron ptychography, graphene-based correlated systems, and quantum anomalous Hall physics."},
                     {"role": "user", "content": prompt}
                 ]
                 
@@ -134,7 +134,7 @@ Subjects: {paper.get('subjects', 'N/A')}
                 response = self.client.chat.completions.create(
                     model=model_name,
                     messages=[
-                        {"role": "system", "content": "You are an expert research paper evaluator for a 2D materials physics laboratory."},
+                        {"role": "system", "content": "You are an expert research paper evaluator for a condensed matter physics laboratory focused on cuprate superconductors, nickelate superconductors, strongly correlated electron systems, STM/STS, STEM/EELS, electron ptychography, graphene-based correlated systems, and quantum anomalous Hall physics."},
                         {"role": "user", "content": prompt}
                     ],
                     max_tokens=300,
