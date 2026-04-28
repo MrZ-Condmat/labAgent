@@ -15,7 +15,7 @@ class ArxivChat:
         if not self.config.openai_api_key:
             raise ValueError("OpenAI API key not found. Please set OPENAI_API_KEY in your .env file")
         
-        self.client = OpenAI(api_key=self.config.openai_api_key)
+        self.client = OpenAI(api_key=self.config.openai_api_key, base_url="https://api.deepseek.com", timeout=60.0, max_retries=0,)
         self.system_prompt = self._load_system_prompt()
         self.model_config = self._load_model_config()
         self.conversation_history = []

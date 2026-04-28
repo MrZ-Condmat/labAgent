@@ -15,7 +15,7 @@ class PaperScorer:
         if not self.config.openai_api_key:
             raise ValueError("OpenAI API key not found. Please set OPENAI_API_KEY in your .env file")
         
-        self.client = OpenAI(api_key=self.config.openai_api_key)
+        self.client = OpenAI(api_key=self.config.openai_api_key, base_url="https://api.deepseek.com", timeout=60.0, max_retries=0)
         self.prompt_template = self._load_prompt_template()
         
         # Load model configuration

@@ -10,8 +10,85 @@ monolayer graphene
 bilayer graphene
 twisted graphene
 magic angle graphene
+rhombohedral multilayer graphene
 graphene nanoribbon
 graphene nanoribbons
+
+# Cuprate Superconductor
+cuprate
+cuprate superconductors
+high-Tc superconductors
+unconventional superconductivity
+electron-doped cuprate
+n-type cuprates
+T' cuprate
+T-prime cuprate
+infinite-layer cuprate
+superconducting dome
+pseudogap
+strange metal
+Fermi surface reconstruction
+charge density wave
+CDW
+spin density wave
+SDW
+antiferromagnetism
+Mott insulator
+charge-transfer insulator
+Hubbard model
+t-J model
+d-wave superconductivity
+pairing symmetry
+superconducting gap
+
+# Nickelate Superconductor
+nickelate
+nickelate superconductors
+infinite-layer nickelates
+Ruddlesden-Popper nickelates
+bilayer nickelate
+trilayer nickelate
+superconducting nickelate
+self-doping
+multi-orbital physics
+nickelate thin film
+topotactic reduction
+oxygen vacancy
+hydrogen intercalation
+nickelate heterostructure
+
+# Scanning Tunneling Microscopy (STM)
+scanning tunneling microscopy
+STM
+scanning tunneling spectroscopy
+STS
+quasiparticle interference
+QPI
+local density of states
+LDOS
+tunneling conductance
+
+# Scanning Transmission Electron Microscopy (STEM)
+scanning transmission electron microscopy
+STEM
+transmission electron microscopy
+TEM
+high-angle annular dark-field
+HAADF
+HAADF-STEM
+electron energy loss spectroscopy
+EELS
+STEM-EELS
+4D-STEM
+four-dimensional STEM
+nanobeam electron diffraction
+NBED
+strain mapping
+oxygen vacancy
+ptychography
+multislice electron ptychography
+electron ptychography
+4D-STEM ptychography
 
 # Transition Metal Dichalcogenides
 transition metal dichalcogenides
@@ -28,77 +105,18 @@ MoSe2
 molybdenum ditelluride
 MoTe2
 
-# van der Waals Materials
-van der Waals
-vdW
-van der Waals heterostructure
-vdW heterostructure
-layered materials
-stacked materials
-twisted heterostructure
-
 # Quantum Properties
 quantum dots
 quantum wells
-quantum hall effect
-quantum transport
-quantum interference
-superconductivity in 2D
+quantum anomalous Hall effect
+QAHE
+fractional quantum anomalous Hall effect
+FQAHE
+Chern number
+chiral edge state
+MnBi2Te4
+axion insulator
+Berry curvature
 topological insulator
 topological superconductor
 
-# Electronic Properties
-electronic properties
-band structure
-density functional theory
-DFT
-electronic band
-Fermi surface
-charge transport
-conductivity
-mobility
-bandgap
-
-# Optical Properties
-optical properties
-photoluminescence
-Raman spectroscopy
-absorption
-emission
-exciton
-plasmon
-photonic
-
-# Device Applications
-field-effect transistor
-FET
-photodetector
-solar cell
-sensor
-nanoelectronics
-flexible electronics
-
-# Fabrication & Characterization
-chemical vapor deposition
-CVD
-molecular beam epitaxy
-MBE
-exfoliation
-scanning tunneling microscopy
-STM
-atomic force microscopy
-AFM
-transmission electron microscopy
-TEM
-angle-resolved photoemission
-ARPES
-
-# Specific Phenomena
-Moire pattern
-twist angle
-correlated electrons
-strongly correlated
-phase transition
-metal-insulator transition
-spin-orbit coupling
-valley physics
